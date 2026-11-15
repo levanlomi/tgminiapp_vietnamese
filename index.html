@@ -521,7 +521,7 @@
 <script>
     // МЕНЯЙ ЭТУ ВЕРСИЮ каждый раз, когда добавляешь новые слова (например, 'v11', 'v12' и т.д.)
     // Она сбросит зеленую галочку скачивания, чтобы подгрузить новые аудио.
-    const APP_VERSION = 'v44'; 
+    const APP_VERSION = 'v45'; 
 
     const tg = window.Telegram.WebApp;
     if (tg && tg.expand) tg.expand();
@@ -831,7 +831,16 @@
             { w: 'mù đường', e: '😢🗺️', t: { ru: 'плохо ориентироваться на местности', en: 'bad with directions' } },
             { w: 'dễ đi', e: '🟢', t: { ru: 'легкая дорога', en: 'easy road / easy to travel' } },
             { w: 'khó đi', e: '🔴', t: { ru: 'сложная дорога', en: 'rough road / hard to travel' } },
-            { w: 'bằng nhau', e: '⚖️', t: { ru: 'одинаковые / равные', en: 'equal / same' } }
+            { w: 'bằng nhau', e: '⚖️', t: { ru: 'одинаковые / равные', en: 'equal / same' } },
+            { w: 'cây số', e: '🛣️', t: { ru: 'километр (разг.)', en: 'kilometer' } },
+            { w: 'xe đạp', e: '🚲', t: { ru: 'велосипед', en: 'bicycle' } },
+            { w: 'tàu lửa', e: '🚂', t: { ru: 'поезд', en: 'train' } },
+            { w: 'thuyền', e: '⛵', t: { ru: 'лодка', en: 'boat' } },
+            { w: 'dơ', e: '🦠', t: { ru: 'грязный', en: 'dirty' } },
+            { w: 'tiện', e: '👌', t: { ru: 'удобно / удобный', en: 'convenient' } },
+            { w: 'bất tiện', e: '😣', t: { ru: 'неудобно / неудобный', en: 'inconvenient' } },
+            { w: 'an toàn', e: '🛡️', t: { ru: 'безопасность / безопасный', en: 'safe / safety' } },
+            { w: 'nguy hiểm', e: '⚠️', t: { ru: 'опасность / опасный', en: 'dangerous / danger' } }
         ],
         datetime: [
             { w: 'giây', e: '⏱️', t: { ru: 'секунда', en: 'second' } },
@@ -1018,7 +1027,10 @@
             { w: 'đi theo', e: '🏃‍♂️', t: { ru: 'следовать / идти за', en: 'to follow' } },
             { w: 'lạc đường', e: '🗺️', t: { ru: 'заблудиться / потеряться', en: 'to get lost' } },
             { w: 'sợ', e: '😨', t: { ru: 'бояться', en: 'to be afraid / fear' } },
-            { w: 'lùi lại', e: '🔙', t: { ru: 'сдать назад / отступить', en: 'to reverse / back up' } }
+            { w: 'lùi lại', e: '🔙', t: { ru: 'сдать назад / отступить', en: 'to reverse / back up' } },
+            { w: 'đi bộ', e: '🚶', t: { ru: 'идти пешком', en: 'to walk / go on foot' } },
+            { w: 'lái xe', e: '🚗', t: { ru: 'водить / управлять транспортом', en: 'to drive' } },
+            { w: 'mất', e: '⏱️', t: { ru: 'занимать (время) / терять', en: 'to take (time) / lose' } }
         ],
         cafe: [
             { w: 'nhà hàng', e: '🏨', t: { ru: 'ресторан', en: 'restaurant' } },
@@ -1113,7 +1125,8 @@
             { w: 'bữa tối', e: '🍽️', t: { ru: 'ужин', en: 'dinner' } },
             { w: 'vị', e: '👅', t: { ru: 'вкус', en: 'taste / flavor' } },
             { w: 'mùi', e: '👃', t: { ru: 'запах', en: 'smell' } },
-            { w: 'sầu riêng', e: '🍈', t: { ru: 'дуриан', en: 'durian' } }
+            { w: 'sầu riêng', e: '🍈', t: { ru: 'дуриан', en: 'durian' } },
+            { w: 'bột mì', e: '🌾', t: { ru: 'мука', en: 'flour' } }
         ],
         particles: [
             { w: 'và', e: '➕', t: { ru: 'и', en: 'and' } },
@@ -1149,7 +1162,9 @@
             { w: 'khoảng', e: '📊', t: { ru: 'примерно / около', en: 'approximately / around' } },
             { w: 'mét', e: '📏', t: { ru: 'метр', en: 'meter' } },
             { w: 'ki-lô-mét', e: '🛣️', t: { ru: 'километр', en: 'kilometer' } },
-            { w: 'một mình', e: '👤', t: { ru: 'один / в одиночку', en: 'alone / by oneself' } }
+            { w: 'một mình', e: '👤', t: { ru: 'один / в одиночку', en: 'alone / by oneself' } },
+            { w: 'bằng', e: '🚲', t: { ru: 'на (о транспорте)', en: 'by (means of transport)' } },
+            { w: 'cách', e: '📍', t: { ru: 'на расстоянии (от)', en: 'away from / distance' } }
         ],
         phrases: [
             { w: 'có món ... không?', e: '🍲', t: { ru: 'есть ли блюдо...?', en: 'do you have the dish...?' } },
@@ -1185,7 +1200,9 @@
             { w: 'đi cà phê thôi', e: '☕', t: { ru: 'пошли пить кофе', en: 'let\'s go for coffee' } },
             { w: 'làm thôi', e: '💪', t: { ru: 'давай делать', en: 'let\'s do it' } },
             { w: 'học thôi', e: '📚', t: { ru: 'за учебу!', en: 'let\'s study' } },
-            { w: 'chúc ngon miệng', e: '🍽️', t: { ru: 'приятного аппетита', en: 'enjoy your meal / bon appetit' } }
+            { w: 'chúc ngon miệng', e: '🍽️', t: { ru: 'приятного аппетита', en: 'enjoy your meal / bon appetit' } },
+            { w: 'lâu quá không gặp', e: '👋', t: { ru: 'давно не виделись', en: 'long time no see' } },
+            { w: 'lâu ngày quá', e: '🗓️', t: { ru: 'сколько дней не виделись!', en: 'it\'s been so many days!' } }
         ],
         questions: [
             { w: 'đây là ai?', e: '👤', t: { ru: 'кто это?', en: 'who is this?' } },
@@ -1219,7 +1236,10 @@
             { w: 'bao lâu rồi?', e: '⏳', t: { ru: 'как долго уже?', en: 'how long already?' } },
             { w: 'là sao?', e: '🤔', t: { ru: 'в смысле? / как это?', en: 'what do you mean? / how so?' } },
             { w: 'đi thế nào?', e: '🧭', t: { ru: 'как пройти / добраться?', en: 'how to get there?' } },
-            { w: 'đi đường nào?', e: '🗺️', t: { ru: 'какой дорогой идти?', en: 'which way / road to take?' } }
+            { w: 'đi đường nào?', e: '🗺️', t: { ru: 'какой дорогой идти?', en: 'which way / road to take?' } },
+            { w: 'bao xa?', e: '📏', t: { ru: 'как далеко?', en: 'how far?' } },
+            { w: 'đi bằng gì?', e: '🚌', t: { ru: 'ехать на чем? (каким транспортом?)', en: 'by what transport?' } },
+            { w: 'mất bao lâu?', e: '⏳', t: { ru: 'сколько времени это займет?', en: 'how long does it take?' } }
             
         ]
     };
