@@ -521,11 +521,25 @@
 <script>
     // МЕНЯЙ ЭТУ ВЕРСИЮ каждый раз, когда добавляешь новые слова (например, 'v11', 'v12' и т.д.)
     // Она сбросит зеленую галочку скачивания, чтобы подгрузить новые аудио.
-    const APP_VERSION = 'v45'; 
+    const APP_VERSION = 'v46'; 
 
     const tg = window.Telegram.WebApp;
     if (tg && tg.expand) tg.expand();
     if (tg && tg.ready) tg.ready();
+
+    // Deep link from daily bot: start_param like pack_2026-11-15
+    (function handleBotStartParam() {
+        try {
+            const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ||
+                new URLSearchParams(location.search).get('startapp') ||
+                (location.hash.includes('startapp=') ? decodeURIComponent(location.hash.split('startapp=')[1] || '') : '');
+            if (sp && String(sp).startsWith('pack')) {
+                sessionStorage.setItem('bot-daily-pack', String(sp));
+                // Soft cue: open vocabulary tab after UI mounts
+                window.__botDailyPack = String(sp);
+            }
+        } catch (e) {}
+    })();
 
     const globalAudio = new Audio();
     let currentPlaybackSpeed = 1.0;
@@ -840,7 +854,22 @@
             { w: 'tiện', e: '👌', t: { ru: 'удобно / удобный', en: 'convenient' } },
             { w: 'bất tiện', e: '😣', t: { ru: 'неудобно / неудобный', en: 'inconvenient' } },
             { w: 'an toàn', e: '🛡️', t: { ru: 'безопасность / безопасный', en: 'safe / safety' } },
-            { w: 'nguy hiểm', e: '⚠️', t: { ru: 'опасность / опасный', en: 'dangerous / danger' } }
+            { w: 'nguy hiểm', e: '⚠️', t: { ru: 'опасность / опасный', en: 'dangerous / danger' } },
+            { w: 'nó', e: '👤', t: { ru: 'он / она / оно (разг., к младшим / животным / вещам)', en: 'he / she / it (informal / animals / things)' } },
+            { w: 'con cả', e: '🧑‍🦱', t: { ru: 'старший ребенок', en: 'eldest child' } },
+            { w: 'con út', e: '👶', t: { ru: 'младший ребенок', en: 'youngest child' } },
+            { w: 'con thứ nhất', e: '1️⃣', t: { ru: 'первый ребенок', en: 'first child' } },
+            { w: 'con thứ hai', e: '2️⃣', t: { ru: 'второй ребенок', en: 'second child' } },
+            { w: 'ít người', e: '🧍', t: { ru: 'мало людей', en: 'few people' } },
+            { w: 'đông người', e: '👨‍👩‍👧‍👦', t: { ru: 'толпа людей / многолюдно', en: 'crowded / many people' } },
+            { w: 'mệt', e: '😩', t: { ru: 'уставший / усталость', en: 'tired / fatigue' } },
+            { w: 'buồn', e: '😢', t: { ru: 'грустно / грустный', en: 'sad' } },
+            { w: 'công viên', e: '🌳', t: { ru: 'парк', en: 'park' } },
+            { w: 'cú đêm', e: '🦉', t: { ru: 'сова (полуночник)', en: 'night owl' } },
+            { w: 'lớn', e: '🐘', t: { ru: 'большой / взрослый', en: 'big / large / grown-up' } },
+            { w: 'nhỏ', e: '🐭', t: { ru: 'маленький', en: 'small / little' } },
+            { w: 'trẻ', e: '🧒', t: { ru: 'молодой', en: 'young' } },
+            { w: 'già', e: '🧓', t: { ru: 'старый', en: 'old' } }
         ],
         datetime: [
             { w: 'giây', e: '⏱️', t: { ru: 'секунда', en: 'second' } },
@@ -910,7 +939,16 @@
             { w: 'cuối', e: '🏁', t: { ru: 'конец', en: 'end' } },
             { w: 'buổi', e: '📅', t: { ru: 'часть дня / запланированное занятие', en: 'part of day / session' } },
             { w: 'lần', e: '🔢', t: { ru: 'раз (случай)', en: 'time / instance' } },
-            { w: 'lâu lâu', e: '🎲', t: { ru: 'время от времени', en: 'from time to time / occasionally' } }
+            { w: 'lâu lâu', e: '🎲', t: { ru: 'время от времени', en: 'from time to time / occasionally' } },
+            { w: 'luôn luôn', e: '💯', t: { ru: 'всегда', en: 'always' } },
+            { w: 'thường xuyên', e: '🔁', t: { ru: 'часто / регулярно', en: 'frequently / regularly' } },
+            { w: 'thường', e: '🔵', t: { ru: 'обычно', en: 'usually' } },
+            { w: 'hay', e: '🔄', t: { ru: 'часто / обычно (перед глаголом)', en: 'often / usually (before verb)' } },
+            { w: 'thỉnh thoảng', e: '🎲', t: { ru: 'иногда', en: 'sometimes' } },
+            { w: 'ít khi', e: '🤏', t: { ru: 'редко', en: 'rarely / seldom' } },
+            { w: 'không bao giờ', e: '🚫', t: { ru: 'никогда', en: 'never' } },
+            { w: 'sớm', e: '🌄', t: { ru: 'рано', en: 'early' } },
+            { w: 'trễ', e: '⏰', t: { ru: 'поздно', en: 'late' } }
         ],
         numbers: [
             { w: 'không', e: '0️⃣', t: { ru: 'ноль', en: 'zero' } },
@@ -1030,7 +1068,16 @@
             { w: 'lùi lại', e: '🔙', t: { ru: 'сдать назад / отступить', en: 'to reverse / back up' } },
             { w: 'đi bộ', e: '🚶', t: { ru: 'идти пешком', en: 'to walk / go on foot' } },
             { w: 'lái xe', e: '🚗', t: { ru: 'водить / управлять транспортом', en: 'to drive' } },
-            { w: 'mất', e: '⏱️', t: { ru: 'занимать (время) / терять', en: 'to take (time) / lose' } }
+            { w: 'mất', e: '⏱️', t: { ru: 'занимать (время) / терять', en: 'to take (time) / lose' } },
+            { w: 'sống chung', e: '🧑‍🤝‍🧑', t: { ru: 'жить вместе', en: 'live together' } },
+            { w: 'sống riêng', e: '🚪', t: { ru: 'жить раздельно', en: 'live separately' } },
+            { w: 'gọi', e: '📞', t: { ru: 'звонить / звать', en: 'call' } },
+            { w: 'nghỉ hưu', e: '🏖️', t: { ru: 'выходить на пенсию / быть на пенсии', en: 'retire / be retired' } },
+            { w: 'thức khuya', e: '🌃', t: { ru: 'бодрствовать допоздна', en: 'stay up late' } },
+            { w: 'ngủ trễ', e: '😴', t: { ru: 'поздно ложиться спать / поздно вставать', en: 'sleep late / go to bed late' } },
+            { w: 'dậy sớm', e: '⏰🌅', t: { ru: 'рано просыпаться', en: 'wake up early' } },
+            { w: 'cày game', e: '🎮🔥', t: { ru: 'жестко играть / гриндить', en: 'grind / play games heavily' } },
+            { w: 'nghĩ', e: '💭', t: { ru: 'думать', en: 'think' } }
         ],
         cafe: [
             { w: 'nhà hàng', e: '🏨', t: { ru: 'ресторан', en: 'restaurant' } },
@@ -1164,7 +1211,9 @@
             { w: 'ki-lô-mét', e: '🛣️', t: { ru: 'километр', en: 'kilometer' } },
             { w: 'một mình', e: '👤', t: { ru: 'один / в одиночку', en: 'alone / by oneself' } },
             { w: 'bằng', e: '🚲', t: { ru: 'на (о транспорте)', en: 'by (means of transport)' } },
-            { w: 'cách', e: '📍', t: { ru: 'на расстоянии (от)', en: 'away from / distance' } }
+            { w: 'cách', e: '📍', t: { ru: 'на расстоянии (от)', en: 'away from / distance' } },
+            { w: 'tổng cộng', e: '🧮', t: { ru: 'всего / итого', en: 'in total / altogether' } },
+            { w: 'đủ', e: '👌', t: { ru: 'достаточно / хватает', en: 'enough' } }
         ],
         phrases: [
             { w: 'có món ... không?', e: '🍲', t: { ru: 'есть ли блюдо...?', en: 'do you have the dish...?' } },
@@ -1202,7 +1251,8 @@
             { w: 'học thôi', e: '📚', t: { ru: 'за учебу!', en: 'let\'s study' } },
             { w: 'chúc ngon miệng', e: '🍽️', t: { ru: 'приятного аппетита', en: 'enjoy your meal / bon appetit' } },
             { w: 'lâu quá không gặp', e: '👋', t: { ru: 'давно не виделись', en: 'long time no see' } },
-            { w: 'lâu ngày quá', e: '🗓️', t: { ru: 'сколько дней не виделись!', en: 'it\'s been so many days!' } }
+            { w: 'lâu ngày quá', e: '🗓️', t: { ru: 'сколько дней не виделись!', en: 'it\'s been so many days!' } },
+            { w: 'chín người mười ý', e: '🗣️💭', t: { ru: '9 людей — 10 мнений (сколько людей, столько и мнений)', en: 'nine people, ten opinions (many minds)' } }
         ],
         questions: [
             { w: 'đây là ai?', e: '👤', t: { ru: 'кто это?', en: 'who is this?' } },
@@ -4388,6 +4438,22 @@
                 check.classList.remove('hidden');
                 btn.disabled = true;
             }
+        }
+
+        // From Telegram daily bot deep link → open vocabulary + short banner
+        if (window.__botDailyPack) {
+            try {
+                switchTab('vocabulary');
+                const banner = document.createElement('div');
+                banner.className = 'mx-1 mb-2 px-3 py-2 rounded-xl text-xs font-bold bg-tg-primary/15 text-tg-primary border border-tg-primary/30';
+                banner.textContent = currentLang === 'ru'
+                    ? 'Пак из бота на сегодня — потренируйся в словаре или тренажёре'
+                    : 'Today’s bot pack — practice in Vocabulary or Trainer';
+                const host = document.getElementById('grids-container');
+                if (host && host.firstChild) host.insertBefore(banner, host.firstChild);
+                else if (host) host.appendChild(banner);
+                setTimeout(() => banner.remove(), 8000);
+            } catch (e) {}
         }
     });
 

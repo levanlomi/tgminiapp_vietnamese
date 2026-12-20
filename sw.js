@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tieng-viet-45'; // <--- Изменяем версию кэша каждый раз при обновлении код
+const CACHE_NAME = 'tieng-viet-47'; // <--- Изменяем версию кэша каждый раз при обновлении код
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
